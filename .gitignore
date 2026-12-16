@@ -1,0 +1,12 @@
+
+# Personal work data
+worktime.json
+worktime-backup-*.json
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Editor
+.vscode/
+.idea/

@@ -1,0 +1,127 @@
+
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WorkTime Tracker</title>
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="app-container">
+
+    <header>
+        <div>
+            <h1>WorkTime Tracker</h1>
+            <p>מעקב שעות עבודה אישי</p>
+        </div>
+        <div id="connectionStatus" class="status disconnected">
+            לא מחובר לקובץ
+        </div>
+    </header>
+
+    <main>
+        <section class="clock-card">
+            <div class="clock-label">השעה הנוכחית</div>
+            <div id="clock" class="clock">00:00:00</div>
+            <div id="todayDate" class="date"></div>
+
+            <div id="workStatus" class="work-status">
+                לא התחלת לעבוד
+            </div>
+
+            <div class="action-buttons">
+                <button id="startBtn" class="btn btn-start" disabled>
+                    ▶ התחלת עבודה
+                </button>
+
+                <button id="endBtn" class="btn btn-end" disabled>
+                    ■ סיום עבודה
+                </button>
+            </div>
+
+            <div id="message" class="message"></div>
+        </section>
+        
+        <section class="toolbar">
+
+            <button id="connectBtn" class="btn btn-primary">
+                📂 טען קובץ נתונים קיים
+            </button>
+
+            <button id="createBtn" class="btn btn-start">
+                ➕ צור קובץ חדש
+            </button>
+
+            <button id="backupBtn" class="btn btn-secondary" disabled>
+                ↓ גיבוי JSON
+            </button>
+
+        </section>
+
+        <section class="summary">
+            <div class="section-title">
+                <h2>סיכום חודשי</h2>
+                <input type="month" id="monthPicker">
+            </div>
+
+            <div class="summary-grid">
+                <div class="summary-card">
+                    <span>ימי עבודה</span>
+                    <strong id="daysCount">0</strong>
+                </div>
+
+                <div class="summary-card">
+                    <span>סה"כ שעות</span>
+                    <strong id="totalHours">00:00</strong>
+                </div>
+
+                <div class="summary-card">
+                    <span>ממוצע יומי</span>
+                    <strong id="averageHours">00:00</strong>
+                </div>
+            </div>
+        </section>
+
+        <section class="history">
+            <div class="section-title">
+                <h2>היסטוריית עבודה</h2>
+                <button id="exportBtn" class="btn btn-export" disabled>
+                    ייצוא Excel / CSV
+                </button>
+            </div>
+
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>תאריך</th>
+                            <th>התחלה</th>
+                            <th>סיום</th>
+                            <th>משך עבודה</th>
+                            <th>פעולות</th>
+                        </tr>
+                    </thead>
+                    <tbody id="historyBody">
+                        <tr>
+                            <td colspan="5" class="empty">
+                                בחר קובץ נתונים כדי להתחיל
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        WorkTime Tracker · נתונים נשמרים בקובץ המקומי שלך
+    </footer>
+
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>

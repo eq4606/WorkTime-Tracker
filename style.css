@@ -1,0 +1,295 @@
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f3f5f9;
+    color: #202938;
+}
+
+.app-container {
+    max-width: 1100px;
+    margin: 40px auto;
+    padding: 20px;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+}
+
+header h1 {
+    margin: 0 0 8px;
+    font-size: 28px;
+}
+
+header p {
+    margin: 0;
+    color: #7b8493;
+}
+
+.status {
+    padding: 9px 15px;
+    border-radius: 20px;
+    font-size: 13px;
+}
+
+.connected {
+    color: #15803d;
+    background: #dcfce7;
+}
+
+.disconnected {
+    color: #b45309;
+    background: #fef3c7;
+}
+
+.clock-card {
+    background: #fff;
+    border-radius: 18px;
+    padding: 35px 20px;
+    text-align: center;
+    box-shadow: 0 5px 25px rgba(0,0,0,.04);
+}
+
+.clock-label {
+    color: #7b8493;
+    font-size: 14px;
+}
+
+.clock {
+    font-size: 58px;
+    font-weight: bold;
+    margin: 12px 0;
+    direction: ltr;
+    font-variant-numeric: tabular-nums;
+}
+
+.date {
+    color: #7b8493;
+}
+
+.work-status {
+    display: inline-block;
+    margin: 25px 0 20px;
+    padding: 10px 20px;
+    border-radius: 20px;
+    background: #f1f5f9;
+    font-size: 14px;
+}
+
+.work-status.active {
+    color: #15803d;
+    background: #dcfce7;
+}
+
+.action-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.btn {
+    border: none;
+    border-radius: 9px;
+    padding: 12px 20px;
+    font-size: 14px;
+    cursor: pointer;
+    transition: .2s;
+}
+
+.btn:disabled {
+    opacity: .4;
+    cursor: not-allowed;
+}
+
+.btn-start {
+    background: #16a34a;
+    color: white;
+    min-width: 180px;
+}
+
+.btn-end {
+    background: #dc2626;
+    color: white;
+    min-width: 180px;
+}
+
+.btn-primary {
+    background: #2563eb;
+    color: white;
+}
+
+.btn-secondary {
+    background: #e2e8f0;
+    color: #334155;
+}
+
+.btn-export {
+    background: #0f766e;
+    color: white;
+}
+
+.btn:hover:not(:disabled) {
+    filter: brightness(.94);
+    transform: translateY(-1px);
+}
+
+.message {
+    min-height: 22px;
+    margin-top: 15px;
+    color: #15803d;
+    font-size: 13px;
+}
+
+.toolbar {
+    display: flex;
+    gap: 10px;
+    margin: 20px 0 35px;
+    flex-wrap: wrap;
+}
+
+.summary, .history {
+    background: white;
+    padding: 25px;
+    border-radius: 16px;
+    margin-bottom: 25px;
+    box-shadow: 0 5px 25px rgba(0,0,0,.03);
+}
+
+.section-title {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.section-title h2 {
+    margin: 0;
+    font-size: 19px;
+}
+
+input[type="month"] {
+    border: 1px solid #dce1e8;
+    padding: 9px;
+    border-radius: 7px;
+    font-size: 14px;
+}
+
+.summary-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+}
+
+.summary-card {
+    background: #f8fafc;
+    padding: 20px;
+    border-radius: 12px;
+}
+
+.summary-card span {
+    display: block;
+    color: #7b8493;
+    font-size: 13px;
+    margin-bottom: 12px;
+}
+
+.summary-card strong {
+    font-size: 25px;
+    direction: ltr;
+    display: inline-block;
+    font-variant-numeric: tabular-nums;
+}
+
+.table-wrapper {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: right;
+    min-width: 650px;
+}
+
+th {
+    color: #7b8493;
+    font-size: 13px;
+    font-weight: normal;
+    background: #f8fafc;
+}
+
+th, td {
+    padding: 15px 12px;
+    border-bottom: 1px solid #edf0f4;
+}
+
+td {
+    font-size: 14px;
+}
+
+.empty {
+    text-align: center;
+    color: #9ca3af;
+    padding: 35px;
+}
+
+.edit-btn {
+    border: none;
+    background: #eff6ff;
+    color: #2563eb;
+    padding: 7px 12px;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.delete-btn {
+    border: none;
+    background: #fef2f2;
+    color: #dc2626;
+    padding: 7px 12px;
+    border-radius: 6px;
+    cursor: pointer;
+    margin-right: 5px;
+}
+
+footer {
+    text-align: center;
+    color: #9ca3af;
+    font-size: 12px;
+    padding: 20px;
+}
+
+@media (max-width: 600px) {
+    .app-container {
+        margin: 10px auto;
+        padding: 12px;
+    }
+
+    header {
+        align-items: flex-start;
+        gap: 10px;
+        flex-direction: column;
+    }
+
+    .clock {
+        font-size: 43px;
+    }
+
+    .summary-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .section-title {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}
